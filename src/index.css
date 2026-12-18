@@ -1,0 +1,213 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, Cambria, serif;
+  --font-script: "Great Vibes", cursive;
+  --font-hand: "Caveat", cursive;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --color-obsidian: #070305;
+  --color-espresso: #14070c;
+  --color-merlot: #3e0a1d;
+  --color-garnet: #61122d;
+  --color-champagne: #e8c9ad;
+  --color-ivory: #fff6f1;
+  --color-blush: #f4b2c4;
+}
+
+@layer base {
+  html {
+    background-color: #070305;
+    color: #fff6f1;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: #070305;
+    background-image:
+      radial-gradient(ellipse 80% 55% at 15% 10%, rgba(105, 18, 46, 0.34), transparent 58%),
+      radial-gradient(ellipse 70% 50% at 88% 22%, rgba(214, 152, 118, 0.11), transparent 55%),
+      radial-gradient(ellipse 65% 55% at 50% 88%, rgba(118, 22, 54, 0.24), transparent 60%),
+      linear-gradient(180deg, #090407 0%, #070305 50%, #100509 100%);
+    background-attachment: fixed;
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+
+  /* Custom champagne-merlot scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #070305;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #6b1533, #d8b295);
+    border-radius: 9999px;
+  }
+}
+
+/* Subtle cinematic film grain */
+.film-grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Editorial card surface: crisp hairline champagne border, deep velvet tone */
+.editorial-card {
+  background: linear-gradient(
+    160deg,
+    rgba(28, 9, 17, 0.88) 0%,
+    rgba(14, 5, 9, 0.94) 100%
+  );
+  border: 1px solid rgba(232, 201, 173, 0.16);
+  box-shadow:
+    0 28px 70px -28px rgba(0, 0, 0, 0.9),
+    inset 0 1px 0 rgba(255, 240, 228, 0.08);
+}
+
+.editorial-pill {
+  background: rgba(16, 6, 10, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(232, 201, 173, 0.22);
+}
+
+/* Warm champagne-rose display glow */
+.text-candle-glow {
+  text-shadow:
+    0 0 34px rgba(244, 178, 196, 0.28),
+    0 0 70px rgba(173, 46, 86, 0.28);
+}
+
+/* Vintage warm ivory Polaroid paper */
+.polaroid-paper {
+  background: linear-gradient(170deg, #fffaf4 0%, #f7ede4 60%, #ecded2 100%);
+  box-shadow:
+    0 28px 60px -22px rgba(0, 0, 0, 0.92),
+    0 4px 18px rgba(232, 201, 173, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+/* Warm cotton love-letter stationery */
+.stationery-paper {
+  background:
+    radial-gradient(circle at top right, rgba(244, 190, 175, 0.28), transparent 44%),
+    linear-gradient(180deg, #fffaf4 0%, #fbf0e6 55%, #f4e5db 100%);
+  box-shadow:
+    0 34px 80px -22px rgba(0, 0, 0, 0.85),
+    0 0 0 1px rgba(186, 138, 118, 0.35),
+    inset 0 0 50px rgba(179, 120, 108, 0.12);
+}
+
+.letter-ruled-lines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 35px,
+    rgba(138, 78, 86, 0.15) 36px
+  );
+}
+
+/* Fine corner frame ornament for luxury editorial cards */
+.gold-double-border {
+  border: 1px solid rgba(232, 201, 173, 0.24);
+  outline: 1px solid rgba(232, 201, 173, 0.09);
+  outline-offset: -8px;
+}
+
+/* 3D perspective helpers */
+.perspective-1200 {
+  perspective: 1200px;
+}
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+@keyframes vinylSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-vinyl {
+  animation: vinylSpin 5s linear infinite;
+}
+
+@keyframes slowBreath {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.72;
+    transform: scale(1.05);
+  }
+}
+
+.animate-slow-breath {
+  animation: slowBreath 8s ease-in-out infinite;
+}
+
+@keyframes cursorBlink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.typing-cursor {
+  animation: cursorBlink 0.9s steps(1) infinite;
+}
+
+@keyframes shimmerSweep {
+  0% {
+    transform: translateX(-140%);
+  }
+  100% {
+    transform: translateX(240%);
+  }
+}
+
+.btn-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    112deg,
+    transparent 20%,
+    rgba(255, 240, 224, 0.26) 50%,
+    transparent 80%
+  );
+  transform: translateX(-140%);
+  animation: shimmerSweep 4.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-vinyl,
+  .animate-slow-breath,
+  .btn-shimmer::after {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
